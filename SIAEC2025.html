@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SIAEC - Sistema Integrado de Actividades de Envolvimento Comunitário</title>
+<style>
+:root {--brand:#0077b6; --muted:#555;}
+body {font-family:Calibri,Arial,sans-serif;background:#f2f4f8;padding:18px;color:#222;margin:0;}
+.container{max-width:1200px;margin:0 auto;padding-bottom:40px;}
+.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 0 10px rgba(0,0,0,0.06);margin-bottom:18px;}
+h1,h2,h3{text-align:center;margin:6px 0;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th,td{border:1px solid #e6eef6;padding:8px;text-align:center;font-size:13px;}
+th{background:var(--brand);color:#fff;}
+label{display:inline-block;margin:6px 8px 0 0;}
+select,input,textarea{padding:8px;margin:4px;border-radius:6px;border:1px solid #ccd;}
+button{background:var(--brand);color:#fff;border:none;padding:9px 12px;border-radius:8px;cursor:pointer;}
+button.secondary{background:#555;}
+.field-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+#loginDiv{max-width:760px;margin:20px auto;text-align:left;}
+.note{font-size:13px;color:var(--muted);margin-top:8px;}
+.small{width:130px;}
+.right{float:right;}
+.footer-note{font-size:12px;color:#666;margin-top:8px;text-align:center;}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.filter-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;}
+.table-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;}
+.export-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.actions-btn{padding:6px 8px;border-radius:6px;background:#0b76a1;color:#fff;border:none;cursor:pointer;}
+.small-btn{padding:4px 6px;font-size:12px;}
+.sum-row{font-weight:bold;background:#eef6fb;}
+.search-row{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-bottom:8px;}
+.print-table{width:100%;border-collapse:collapse;}
+.print-table th,.print-table td{border:1px solid #333;padding:6px;font-size:12px;}
+.print-header-lines{text-align:center;margin-bottom:8px;}
+.print-footer{text-align:right;margin-top:12px;font-size:12px;}
+.footer-red{color:#b30000;font-weight:600;text-align:center;margin-top:8px;}
+@media print{
+  body *{visibility:hidden;}
+  .print-area, .print-area *{visibility:visible;}
+  .print-area{position:fixed;left:0;top:0;width:100%;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- LOGIN / BOAS-VINDAS -->
+  <div id="loginDiv" class="card">
+    <h2>👋 Bem-vindo ao Sistema Integrado de Actividades de Envolvimento Comunitário</h2>
+    <p style="color:red;font-weight:bold;">
+      ⚠ Utilize esta plataforma de forma ética e responsável. Ao acessar, você está sendo monitorado.
+    </p>
+
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px">
+        <label>Usuário:</label>
+        <input id="loginUser" type="text" placeholder="Usuário" />
+      </div>
+      <div style="flex:1;min-width:220px">
+        <label>Senha:</label>
+        <input id="loginPass" type="password" placeholder="Senha" />
+      </div>
+      <div style="align-self:end">
+        <button onclick="login()">Entrar</button>
+      </div>
+    </div>
+
+    <p id="loginMsg" style="color:red;margin-top:8px"></p>
+
+    <div class="note" style="margin-top:12px;">
+      <strong>Assistência técnica:</strong> 847489295 ou 865987513<br>
+      <strong>E-mail:</strong> <a href="mailto:juvenciopedrojose@gmail.com">juvenciopedrojose@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- ÁREA PRINCIPAL (inicialmente oculta) -->
+  <div id="mainDiv" style="display:none">
+    <h1>SIAEC - Sistema Integrado de Actividades Comunitárias</h1>
+
+    <!-- FORMULÁRIO DE DADOS -->
+    <form id="dataForm" class="card" onsubmit="event.preventDefault()">
+      <h3>Introduzir dados de actividades realizadas durante o período</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <div>
+          <label>Área de Saúde</label>
+          <select id="area">
+            <option>Chemba</option><option>Mulima</option><option>Catulene</option>
+            <option>Senhabuzua</option><option>Chiramba</option><option>Correia</option>
+            <option>Jequicene</option><option>Quarenta</option><option>Ndango</option>
+            <option>Goe</option><option>3 de Fevereiro</option><option>Cado</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Tema</label>
+          <select id="tema">
+            <option>Malaria</option><option>Diarreia</option><option>Colera</option><option>Pfa</option>
+            <option>Sarampo</option><option>Calendario Vacinal</option><option>Imp/Cart/Crianca</option>
+            <option>Covid-19/Mpox</option><option>Tuberculose</option><option>Lepra</option>
+            <option>Biosseguranca</option><option>Nutricao</option><option>Alietamento Materno</option>
+            <option>Vitamina A</option><option>Ats</option><option>Drogas</option>
+            <option>Planeamento Familiar</option><option>Consulta Pos-Parto</option><option>Consulta Pre-Natal</option>
+            <option>Ptv</option><option>Its/Hiv-Sida</option><option>Saneamento do Meio</option>
+            <option>Tratamento da Agua</option><option>Saude Sex. Reprodutiva</option><option>Saude Ocular</option>
+            <option>Saude Oral</option><option>Hig. Ind/Colectiva</option><option>Dir/Devers do Doente</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Local</label>
+          <select id="local">
+            <option>US</option><option>ACS</option><option>Brigada Movel</option><option>Midia (Radio)</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Período (para o campo Mês)</label>
+          <select id="periodoForm" onchange="popularMesesForm()">
+            <option value="Mensal">Mensal</option>
+            <option value="Trimestral">Trimestral</option>
+            <option value="Semestral">Semestral</option>
+            <option value="Nonanestral">Nonanestral</option>
+            <option value="Anual">Anual</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Mês / Período (gravado)</label>
+          <select id="mes"></select>
+        </div>
+
+        <div>
+          <label>Ano</label>
+          <input id="ano" type="number" value="2025"/>
+        </div>
+
+        <!-- Campos numéricos -->
+        <div><label>Nº de Palestras</label><input id="palestras" type="number" min="0" value="0"/></div>
+        <div><label>Nº de Participantes</label><input id="participantes" type="number" min="0" value="0"/></div>
+        <div><label>Visitas Domiciliares</label><input id="visitas" type="number" min="0" value="0"/></div>
+        <div><label>Debates Radiofónicos</label><input id="debates" type="number" min="0" value="0"/></div>
+        <div><label>Reuniões CS</label><input id="reunioesCS" type="number" min="0" value="0"/></div>
+        <div><label>Reuniões CC</label><input id="reunioesCC" type="number" min="0" value="0"/></div>
+        <div><label>Cloro (kg)</label><input id="cloro" type="number" min="0" value="0" step="0.01"/></div>
+        <div><label>Certeza (un.)</label><input id="certeza" type="number" min="0" value="0"/></div>
+        <div><label>Mercados Visitados</label><input id="mercados" type="number" min="0" value="0"/></div>
+        <div><label>Reuniões Comunitárias</label><input id="reunioesComunitarias" type="number" min="0" value="0"/></div>
+        <div><label>Famílias c/ Latrinas</label><input id="familiasComLatrinas" type="number" min="0" value="0"/></div>
+        <div><label>Famílias s/ Latrinas</label><input id="familiasSemLatrinas" type="number" min="0" value="0"/></div>
+        <div><label>Casas Visitadas</label><input id="casas" type="number" min="0" value="0" readonly/></div>
+        <div><label>Escolas Visitadas</label><input id="escolasVisitadas" type="number" min="0" value="0"/></div>
+        <div><label>Feiras de Saúde</label><input id="feirasSaude" type="number" min="0" value="0"/></div>
+
+        <div style="grid-column:span 2;display:flex;gap:8px;align-items:center">
+          <button type="button" onclick="guardar('Validado')">✅ Guardar e Validar</button>
+          <button type="button" onclick="guardar('Rascunho')" class="secondary">💾 Guardar (Rascunho)</button>
+          <button type="button" onclick="cancelarEdicao()" class="secondary">Cancelar</button>
+          <button type="button" onclick="limparTodosDados()" class="secondary">🗑 Limpar Todos os Dados (IRREVERSÍVEL)</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- FILTROS E TABELA PRINCIPAL -->
+    <div class="card">
+      <h3>Resumo distrital por área de saúde de actividades de SESP</h3>
+
+      <div class="filter-row">
+        <label>Período:</label>
+        <select id="filtroPeriodo" onchange="atualizarMesesFiltro(); atualizarTabelas()">
+          <option value="Mensal">Mensal</option>
+          <option value="Trimestral">Trimestral</option>
+          <option value="Semestral">Semestral</option>
+          <option value="Nonanestral">Nonanestral</option>
+          <option value="Anual">Anual</option>
+        </select>
+
+        <label>Mês / Período:</label>
+        <select id="filtroMes" onchange="atualizarTabelas()"></select>
+
+        <label>Área de Saúde:</label>
+        <select id="filtroArea" onchange="atualizarTabelas()">
+          <option value="">Todas</option>
+          <option>Chemba</option><option>Mulima</option><option>Catulene</option>
+          <option>Senhabuzua</option><option>Chiramba</option><option>Correia</option>
+          <option>Jequicene</option><option>Quarenta</option><option>Ndango</option>
+          <option>Goe</option><option>3 de Fevereiro</option><option>Cado</option>
+        </select>
+
+        <label>Ano:</label>
+        <input id="filtroAno" type="number" value="2025" onchange="atualizarTabelas()"/>
+      </div>
+
+      <table id="tabelaPrincipal">
+        <thead>
+          <tr>
+            <th>Área</th><th>Tema</th><th>Local</th><th>Palestras</th><th>Participantes</th>
+            <th>Visitas</th><th>Debates</th><th>Reuniões CS</th><th>Reuniões CC</th><th>Cloro</th>
+            <th>Certeza</th><th>Mercados</th><th>Reuniões Comunit.</th><th>Famílias c/ Latrinas</th>
+            <th>Famílias s/ Latrinas</th><th>Casas</th><th>Escolas</th><th>Feiras</th><th>Status</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="table-actions">
+        <button onclick="previewTabelaPrincipalPrint()">🖨 Pré-visualizar Impressão (Tabela Principal)</button>
+      </div>
+
+      <div class="footer-red">Desenvolvido para SESP - por Juvencio Pedro Jose - TMP - GSI - Todos os direitos reservados.</div>
+    </div>
+
+    <!-- RESUMO -->
+    <div class="card">
+      <h3>Resumo Distrital de Actividades de SESP</h3>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+        <button onclick="gerarResumo()">📊 Gerar Resumo</button>
+        <button onclick="previewResumoPrint()">🖨 Pré-visualizar Impressão (Resumo)</button>
+      </div>
+
+      <table id="tabelaResumo">
+        <thead>
+          <tr>
+            <th>Tema</th><th>Local</th><th>Palestras</th><th>Participantes</th><th>Visitas</th><th>Debates</th>
+            <th>Reuniões CS</th><th>Reuniões CC</th><th>Cloro</th><th>Certeza</th>
+            <th>Mercados</th><th>Reuniões Comunit.</th><th>Famílias c/ Latrinas</th><th>Famílias s/ Latrinas</th>
+            <th>Casas</th><th>Escolas</th><th>Feiras</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="footer-red">Desenvolvido para SESP - por Juvencio Pedro Jose - TMP - GSI - Todos os direitos reservados.</div>
+    </div>
+
+  </div> <!-- mainDiv -->
+</div> <!-- container -->
+
+<script>
+/* ---------- Dados e utilitários ---------- */
+const DB_KEY = "siaecData_v6";
+const mesesFull = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+// login simples
+function login(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value.trim();
+  if(u==="Juvencio95" && p==="Juvencio123"){
+    document.getElementById('loginDiv').style.display="none";
+    document.getElementById('mainDiv').style.display="block";
+    popularMesesForm();
+    atualizarMesesFiltro();
+    atualizarTabelas();
+  } else {
+    document.getElementById('loginMsg').innerText="Usuário ou senha inválidos";
+  }
+}
+
+/* storage */
+function loadEntries(){ try{ return JSON.parse(localStorage.getItem(DB_KEY)||"[]"); }catch(e){return [];} }
+function saveEntries(arr){ localStorage.setItem(DB_KEY,JSON.stringify(arr)); }
+function gerarId(){ return Date.now() + Math.floor(Math.random()*1000); }
+
+/* calcular casas */
+function actualizarCasas(){
+  const c=Number(document.getElementById('familiasComLatrinas')?.value)||0;
+  const s=Number(document.getElementById('familiasSemLatrinas')?.value)||0;
+  const el=document.getElementById('casas');
+  if(el) el.value = c + s;
+}
+document.addEventListener('input', (ev)=>{
+  if(ev.target && (ev.target.id==='familiasComLatrinas' || ev.target.id==='familiasSemLatrinas')) actualizarCasas();
+});
+
+/* guardar */
+function guardar(status){
+  const area=document.getElementById('area').value.trim();
+  const tema=document.getElementById('tema').value.trim();
+  if(!area || !tema){ alert("Preencha 'Área' e 'Tema' antes de guardar."); return; }
+  const form=document.getElementById('dataForm');
+  const entry = {
+    id: Number(form.getAttribute('data-edit-id')) || gerarId(),
+    area: area,
+    tema: tema,
+    local: document.getElementById('local').value,
+    mes: document.getElementById('mes').value,
+    ano: Number(document.getElementById('ano').value) || new Date().getFullYear(),
+    palestras: Number(document.getElementById('palestras').value)||0,
+    participantes: Number(document.getElementById('participantes').value)||0,
+    visitas: Number(document.getElementById('visitas').value)||0,
+    debates: Number(document.getElementById('debates').value)||0,
+    reunioesCS: Number(document.getElementById('reunioesCS').value)||0,
+    reunioesCC: Number(document.getElementById('reunioesCC').value)||0,
+    cloro: Number(document.getElementById('cloro').value)||0,
+    certeza: Number(document.getElementById('certeza').value)||0,
+    mercados: Number(document.getElementById('mercados').value)||0,
+    reunioesComunitarias: Number(document.getElementById('reunioesComunitarias').value)||0,
+    familiasComLatrinas: Number(document.getElementById('familiasComLatrinas').value)||0,
+    familiasSemLatrinas: Number(document.getElementById('familiasSemLatrinas').value)||0,
+    casas: Number(document.getElementById('casas').value)||0,
+    escolasVisitadas: Number(document.getElementById('escolasVisitadas').value)||0,
+    feirasSaude: Number(document.getElementById('feirasSaude').value)||0,
+    status: status
+  };
+  let entries = loadEntries();
+  const idx = entries.findIndex(e=>e.id===entry.id);
+  if(idx>=0) entries[idx]=entry; else entries.push(entry);
+  saveEntries(entries);
+  limparForm();
+  atualizarTabelas();
+}
+
+/* editar/apagar */
+function editar(id){
+  const entry = loadEntries().find(e=>e.id===id);
+  if(!entry) return;
+  const form=document.getElementById('dataForm');
+  form.setAttribute('data-edit-id', id);
+  Object.keys(entry).forEach(k=>{
+    const el = document.getElementById(k);
+    if(el) el.value = entry[k];
+  });
+  actualizarCasas();
+}
+function apagar(id){
+  if(!confirm("Apagar este registo?")) return;
+  const entries = loadEntries().filter(e=>e.id!==id);
+  saveEntries(entries);
+  atualizarTabelas();
+}
+
+/* cancelar / limpar */
+function cancelarEdicao(){ limparForm(); }
+function limparForm(){
+  const form = document.getElementById('dataForm');
+  form.reset();
+  form.removeAttribute('data-edit-id');
+  popularMesesForm();
+  actualizarCasas();
+}
+function limparTodosDados(){
+  if(!confirm("ATENÇÃO: isto irá apagar todos os dados localmente e NÃO poderá ser recuperado. Confirma?")) return;
+  localStorage.removeItem(DB_KEY);
+  atualizarTabelas();
+  alert("Dados apagados definitivamente.");
+}
+
+/* ---------- Meses por período ---------- */
+function popularMesesForm(){
+  const periodo = document.getElementById('periodoForm')?.value || 'Mensal';
+  const sel = document.getElementById('mes');
+  sel.innerHTML = '';
+  let options = [];
+  switch(periodo){
+    case 'Mensal': options = mesesFull.slice(); break;
+    case 'Trimestral': options = ["Janeiro-Março","Abril-Junho","Julho-Setembro","Outubro-Dezembro"]; break;
+    case 'Semestral': options = ["Janeiro-Junho","Julho-Dezembro"]; break;
+    case 'Nonanestral': options = ["Janeiro-Setembro"]; break;
+    case 'Anual': options = ["Janeiro-Dezembro"]; break;
+  }
+  options.forEach(o=>{
+    const opt = document.createElement('option'); opt.value=o; opt.text = o; sel.appendChild(opt);
+  });
+}
+
+function atualizarMesesFiltro(){
+  const periodo = document.getElementById('filtroPeriodo')?.value || 'Mensal';
+  const sel = document.getElementById('filtroMes');
+  sel.innerHTML = '';
+  let options = [];
+  switch(periodo){
+    case 'Mensal': options = mesesFull.slice(); break;
+    case 'Trimestral': options = ["Janeiro-Março","Abril-Junho","Julho-Setembro","Outubro-Dezembro"]; break;
+    case 'Semestral': options = ["Janeiro-Junho","Julho-Dezembro"]; break;
+    case 'Nonanestral': options = ["Janeiro-Setembro"]; break;
+    case 'Anual': options = ["Janeiro-Dezembro"]; break;
+  }
+  options.forEach(o=>{
+    const opt = document.createElement('option'); opt.value=o; opt.text = o; sel.appendChild(opt);
+  });
+}
+
+/* ---------- preenche tabela principal ---------- */
+function atualizarTabelas(){
+  const entries = loadEntries();
+  const tbody = document.querySelector("#tabelaPrincipal tbody");
+  tbody.innerHTML = '';
+  const filtroArea = document.getElementById('filtroArea').value;
+  const filtroMes = document.getElementById('filtroMes').value;
+  const filtroAno = Number(document.getElementById('filtroAno').value) || new Date().getFullYear();
+
+  entries.filter(e=>{
+    if(filtroArea && e.area !== filtroArea) return false;
+    if(filtroMes && e.mes !== filtroMes) return false;
+    if(e.ano !== filtroAno) return false;
+    return true;
+  }).forEach(e=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${e.area}</td>
+      <td>${e.tema}</td>
+      <td>${e.local}</td>
+      <td>${e.palestras}</td>
+      <td>${e.participantes}</td>
+      <td>${e.visitas}</td>
+      <td>${e.debates}</td>
+      <td>${e.reunioesCS}</td>
+      <td>${e.reunioesCC}</td>
+      <td>${e.cloro}</td>
+      <td>${e.certeza}</td>
+      <td>${e.mercados}</td>
+      <td>${e.reunioesComunitarias}</td>
+      <td>${e.familiasComLatrinas}</td>
+      <td>${e.familiasSemLatrinas}</td>
+      <td>${e.casas}</td>
+      <td>${e.escolasVisitadas}</td>
+      <td>${e.feirasSaude}</td>
+      <td>${e.status}</td>
+      <td>
+        <button onclick="editar(${e.id})">✏</button>
+        <button onclick="apagar(${e.id})">🗑</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------- resumo (gera tabelaResumo) ---------- */
+function gerarResumo(){
+  const entries = loadEntries();
+  const tbody = document.querySelector('#tabelaResumo tbody');
+  tbody.innerHTML = '';
+  const filtroAno = Number(document.getElementById('filtroAno').value) || new Date().getFullYear();
+  const grouped = {};
+  entries.filter(e=>e.ano===filtroAno).forEach(e=>{
+    const key = e.tema + '|' + e.local;
+    if(!grouped[key]) grouped[key] = Object.assign({}, e);
+    else {
+      ['palestras','participantes','visitas','debates','reunioesCS','reunioesCC','cloro','certeza','mercados','reunioesComunitarias','familiasComLatrinas','familiasSemLatrinas','casas','escolasVisitadas','feirasSaude']
+      .forEach(k => grouped[key][k] = (Number(grouped[key][k])||0) + (Number(e[k])||0));
+    }
+  });
+  Object.values(grouped).forEach(e=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${e.tema}</td><td>${e.local}</td><td>${e.palestras}</td><td>${e.participantes}</td><td>${e.visitas}</td><td>${e.debates}</td>
+      <td>${e.reunioesCS}</td><td>${e.reunioesCC}</td><td>${e.cloro}</td><td>${e.certeza}</td>
+      <td>${e.mercados}</td><td>${e.reunioesComunitarias}</td><td>${e.familiasComLatrinas}</td><td>${e.familiasSemLatrinas}</td>
+      <td>${e.casas}</td><td>${e.escolasVisitadas}</td><td>${e.feirasSaude}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------- Impressão / Pré-visualização ---------- */
+
+/*
+ Requirements implemented:
+ - Remove "Status" and "Ações" columns in the print preview for both tables.
+ - Print preview should not include extra "impressao..." text.
+ - First table print must include official header lines followed by the TITLE:
+    RESUMO DISTRITAL DAS ACTIVIDADES DE SESP POR AREA DE SAUDE
+ - Second table print title:
+    RESUMO DE TEMAS (PALESTRAS REALIZADAS) E OUTRAS ACTIVIDADES REALIZADAS AO NIVEL DO DISTRITO
+ - Both prints include footer lines:
+    Elaborado por: Juvêncio Pedro José - TMP
+    Responsável Distrital de SESP
+    Data e hora: <timestamp>
+ - Footer after printed tables must show those lines; main page footers remain (red text).
+*/
+
+function cloneTableForPrintNoStatusActions(tableId){
+  const table = document.getElementById(tableId);
+  const clone = table.cloneNode(true);
+  clone.classList.add('print-table');
+  // find header indexes for "Status" and "Ações" (if exist) and remove those columns
+  const ths = Array.from(clone.querySelectorAll('th'));
+  const statusIndex = ths.findIndex(th => th.innerText.trim().toLowerCase()==='status');
+  const actionsIndex = ths.findIndex(th => th.innerText.trim().toLowerCase()==='ações' || th.innerText.trim().toLowerCase()==='acoes' || th.innerText.trim().toLowerCase()==='açõess' );
+  // remove header cells from thead rows
+  clone.querySelectorAll('tr').forEach(tr=>{
+    // remove from last to first to preserve indexes
+    if(actionsIndex>=0 && tr.children[actionsIndex]) tr.removeChild(tr.children[actionsIndex]);
+    if(statusIndex>=0 && tr.children[statusIndex]) tr.removeChild(tr.children[statusIndex]);
+  });
+  return clone;
+}
+
+function buildPrintWindow(titleText, tableClone){
+  const win = window.open('','_blank');
+  const headerHtml = `
+    <div class="print-header-lines" style="text-align:center;margin-bottom:10px;">
+      <div>República de Moçambique</div>
+      <div>Governo do Distrito de Chemba</div>
+      <div>Serviço Distrital de Saúde Mulher e Acção Social</div>
+      <h2 style="margin-top:8px;">${titleText}</h2>
+      <br>
+    </div>
+  `;
+  const footerHtml = `
+    <div style="margin-top:10px;text-align:left;">
+      <div><strong>Elaborado por:</strong> Juvêncio Pedro José - TMP</div>
+      <div><strong>Responsável Distrital de SESP</strong></div>
+      <div><strong>Data e hora:</strong> ${new Date().toLocaleString('pt-PT')}</div>
+    </div>
+  `;
+  const style = `<style>
+    body{font-family:Arial,Helvetica,sans-serif;padding:14px;color:#222;}
+    table{width:100%;border-collapse:collapse;}
+    th,td{border:1px solid #333;padding:6px;text-align:center;font-size:12px;}
+    th{background:#0077b6;color:#fff;}
+    .print-footer{margin-top:12px;font-size:12px;}
+    </style>`;
+  win.document.write('<html><head><title>Pré-visualização</title>' + style + '</head><body>');
+  win.document.write(headerHtml);
+  win.document.body.appendChild(tableClone);
+  win.document.write(footerHtml);
+  win.document.close();
+  win.focus();
+  // don't auto-trigger print - user can check then print
+}
+
+/* Preview Tabela Principal - remove status/actions columns in preview */
+function previewTabelaPrincipalPrint(){
+  const tbody = document.querySelector('#tabelaPrincipal tbody');
+  if(!tbody || tbody.children.length===0){ alert("Não há dados para imprimir."); return; }
+  const clone = cloneTableForPrintNoStatusActions('tabelaPrincipal');
+  // Title required exactly as requested:
+  const title = "RESUMO DISTRITAL DAS ACTIVIDADES DE SESP POR AREA DE SAUDE";
+  buildPrintWindow(title, clone);
+}
+
+/* Preview Resumo - second table */
+function previewResumoPrint(){
+  const tbody = document.querySelector('#tabelaResumo tbody');
+  if(!tbody || tbody.children.length===0){ alert("Não há dados para imprimir."); return; }
+  // For resumo there is no status/actions columns, but enforce removal if present
+  const clone = cloneTableForPrintNoStatusActions('tabelaResumo');
+  const title = "RESUMO DE TEMAS (PALESTRAS REALIZADAS) E OUTRAS ACTIVIDADES REALIZADAS AO NIVEL DO DISTRITO";
+  buildPrintWindow(title, clone);
+}
+
+/* ---------- inicialização ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // popular selects iniciais
+  popularMesesForm();
+  atualizarMesesFiltro();
+  actualizarCasas();
+  atualizarTabelas();
+});
+</script>
+</body>
+</html>
